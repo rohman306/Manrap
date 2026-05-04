@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WHAN PANEL · Login</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: radial-gradient(circle at 20% 30%, #0a0c12, #010101);
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .login-card {
+            background: rgba(15, 25, 45, 0.9);
+            backdrop-filter: blur(16px);
+            border-radius: 48px;
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            border: 1px solid #1e6aff;
+        }
+        .skull {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); text-shadow: 0 0 5px red; }
+            50% { transform: scale(1.05); text-shadow: 0 0 20px #ff4a2f; }
+            100% { transform: scale(1); text-shadow: 0 0 5px red; }
+        }
+        .title {
+            font-size: 36px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #1e6aff, #ff4a2f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+        }
+        .sub {
+            color: #aac8ff;
+            margin-bottom: 30px;
+        }
+        input {
+            width: 100%;
+            padding: 14px 20px;
+            margin: 12px 0;
+            background: #0f1422;
+            border: 1px solid #2a4a7a;
+            border-radius: 60px;
+            color: white;
+            font-size: 16px;
+        }
+        button {
+            background: linear-gradient(95deg, #1e6aff, #c52a1a);
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 18px;
+            color: white;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        .error {
+            color: #f87171;
+            background: #2a0a0a;
+            padding: 10px;
+            border-radius: 40px;
+            margin-top: 15px;
+            display: none;
+        }
+        .dashboard {
+            display: none;
+            padding: 30px;
+            background: rgba(15,25,45,0.9);
+            border-radius: 48px;
+            text-align: center;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+<div id="loginCard" class="login-card">
+    <div class="skull">💀</div>
+    <div class="title">⚡ WHAN ULTIMATE V2 ⚡</div>
+    <div class="sub">Badakin · Fix Merah · Unban WhatsApp</div>
+    <input type="text" id="username" placeholder="Username" autocomplete="off">
+    <input type="password" id="password" placeholder="Password">
+    <button id="loginBtn">🔐 MASUK KE PANEL</button>
+    <div id="errorMsg" class="error">❌ Username atau password salah!</div>
+</div>
+
+<div id="dashboard" class="dashboard" style="display:none;">
+    <h2>✅ BERHASIL LOGIN!</h2>
+    <p>Selamat datang di WHAN PANEL.</p>
+    <p>Fitur: Badakin WhatsApp, Fix Merah, Unban, Sender, Manajemen Role.</p>
+    <button id="logoutBtn" style="background:#dc2626;">KELUAR</button>
+</div>
+
+<script>
+    const validUser = "MANZKECEE";
+    const validPass = "manz123";
+
+    document.getElementById('loginBtn').addEventListener('click', () => {
+        const user = document.getElementById('username').value.trim();
+        const pass = document.getElementById('password').value.trim();
+        if(user === validUser && pass === validPass) {
+            document.getElementById('loginCard').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+        } else {
+            const err = document.getElementById('errorMsg');
+            err.style.display = 'block';
+            setTimeout(() => err.style.display = 'none', 2500);
+        }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+        document.getElementById('loginCard').style.display = 'block';
+        document.getElementById('dashboard').style.display = 'none';
+        document.getElementById('username').value = '';
+        document.getElementById('password').value = '';
+    });
+</script>
+</body>
+</html>
+
